@@ -16,9 +16,9 @@ const WormholeTransition = ({ onScreenBlack, onRevealGallery, onComplete }) => {
   /*
     FAST TIMELINE:
     0.0s: flash
-    0.2s: celebration (HAPPY BIRTHDAY + Confetti)
-    1.2s: fade (Text vanishes, gallery reveals)
-    2.0s: done
+    0.1s: celebration (HAPPY BIRTHDAY + Confetti)
+    0.7s: fade (Text vanishes, gallery reveals)
+    1.0s: done
   */
 
   useEffect(() => {
@@ -26,22 +26,22 @@ const WormholeTransition = ({ onScreenBlack, onRevealGallery, onComplete }) => {
       setPhase('celebration');
       // Fire elegant confetti burst immediately after flash
       confetti({
-        particleCount: 100, spread: 100, origin: { y: 0.55 },
+        particleCount: 40, spread: 80, origin: { y: 0.55 },
         colors: ['#D4AF37', '#ffffff', '#fcd34d'],
-        ticks: 300, gravity: 0.7, scalar: 1.2
+        ticks: 200, gravity: 0.8, scalar: 1.0
       });
       onScreenBlack(); // Swap out Scene 5 quietly
-    }, 200);
+    }, 100);
 
     let tFade = setTimeout(() => {
       setPhase('fade');
       onRevealGallery(); // Instantly trigger Scene 6 animations
-    }, 1200);
+    }, 700);
 
     let tDone = setTimeout(() => {
       setPhase('done');
       onComplete();
-    }, 2000);
+    }, 1000);
 
     return () => {
       clearTimeout(tFlash); clearTimeout(tFade); clearTimeout(tDone);
@@ -72,7 +72,7 @@ const WormholeTransition = ({ onScreenBlack, onRevealGallery, onComplete }) => {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: phase === 'fade' ? 0 : 1 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.3 }}
             style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             {PARTICLES.map((p) => (
@@ -100,10 +100,10 @@ const WormholeTransition = ({ onScreenBlack, onRevealGallery, onComplete }) => {
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 1.1, opacity: 0, filter: 'blur(10px)' }}
+            exit={{ scale: 1.05, opacity: 0, filter: 'blur(5px)' }}
             transition={{ 
-              duration: 1.0, 
-              exit: { duration: 0.8, ease: "easeOut" }
+              duration: 0.5, 
+              exit: { duration: 0.3, ease: "easeOut" }
             }}
             style={{
               position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px'
