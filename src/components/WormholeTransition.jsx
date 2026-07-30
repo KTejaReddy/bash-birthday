@@ -46,7 +46,8 @@ const WormholeTransition = ({ onScreenBlack, onRevealGallery, onComplete }) => {
     return () => {
       clearTimeout(tFlash); clearTimeout(tFade); clearTimeout(tDone);
     };
-  }, [onScreenBlack, onRevealGallery, onComplete]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (phase === 'done') return null;
 

@@ -152,7 +152,15 @@ export default function App() {
     return ()=>window.removeEventListener('mousemove',m);
   },[]);
   useEffect(()=>{
-    const g=e=>{if(e.gamma!=null){setMouseX((e.gamma+45)/90);setMouseY((e.beta+45)/90);}};
+    let last = 0;
+    const g=e=>{
+      const now = Date.now();
+      if (now - last < 50) return; // Throttle to 20fps
+      if(e.gamma!=null){
+        last = now;
+        setMouseX((e.gamma+45)/90);setMouseY((e.beta+45)/90);
+      }
+    };
     window.addEventListener('deviceorientation',g);
     return ()=>window.removeEventListener('deviceorientation',g);
   },[]);
